@@ -1,0 +1,162 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="robots" content="noindex">
+<title>Queen bed frame build</title>
+<meta name="claude:search" content="A step-by-step 3D assembly guide for a black metal queen platform bed frame with no manual. Tap through eight animated steps, drag to rotate the bed, zoom to the bolts, and check which bolt bag goes where. Bright blue scene with orange parts marking what to handle now.">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Outfit:wght@400;500;600;700&display=swap">
+<style>
+:root{color-scheme:light dark;--bg:light-dark(#fff,#0d1a24);--ink:light-dark(#14202b,#eef5fa);--soft:light-dark(#4a5a67,#a9bcc9);--sky:light-dark(#8fd0f2,#163a52);--line:light-dark(#d5dfe6,#2b4354);--hot:light-dark(#d93a0b,#ff8a5c);--btn:#d93a0b}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:400 17px/1.5 Outfit,system-ui,sans-serif;overflow-x:clip}
+h1,h2,h3,p{margin:0}button{font:600 17px Outfit,system-ui,sans-serif;color:inherit;cursor:pointer;min-height:48px;border-radius:12px;border:0}
+button:focus-visible{outline:3px solid var(--ink);outline-offset:2px}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style></head><body>
+<style>
+.top{background:var(--sky)}.in{max-width:1000px;margin:auto;padding:12px 16px}
+.top h1{font-size:19px;font-weight:600;line-height:1.2}
+#bar{display:flex;gap:4px;margin-top:4px}#bar button{flex:1;min-height:44px;background:none;padding:0;font-size:15px;border-radius:6px;color:var(--ink)}
+#bar i{display:block;height:7px;border-radius:4px;background:var(--bg);opacity:.6;margin-top:3px}#bar .on i{background:var(--btn);opacity:1}#bar .done i{background:var(--ink);opacity:1}
+#stage{position:relative;height:min(46vh,480px);min-height:290px;background:var(--sky);overflow:hidden}
+#stage canvas{display:block;position:absolute;inset:0}
+.tag{position:absolute;left:0;top:0;background:var(--ink);color:var(--bg);font-size:14px;font-weight:600;line-height:1.2;padding:5px 9px;border-radius:8px;white-space:nowrap;pointer-events:none}
+.tools{position:absolute;right:12px;bottom:10px;left:12px;display:flex;gap:8px;justify-content:flex-end;pointer-events:none}
+.tools button{pointer-events:auto;background:var(--bg);font-size:15px;min-height:44px;padding:0 14px}
+#text{max-width:680px;margin:auto;padding:18px 16px 24px}
+#text h2{font-size:32px;line-height:1.05;font-weight:700;text-wrap:balance}
+#text ul{margin:14px 0 0;padding:0;list-style:none}#text li{padding:9px 0;border-top:1px solid var(--line)}
+#use{display:flex;flex-wrap:wrap;gap:8px;margin-top:12px}#use span{background:var(--sky);border-radius:8px;padding:5px 10px;font-size:15px;font-weight:600}
+#stop{margin-top:10px;color:var(--hot);font-weight:600}
+nav{position:sticky;bottom:0;background:var(--bg);border-top:1px solid var(--line);z-index:3}
+nav .in{display:flex;gap:10px;max-width:680px;padding:10px 16px}
+#prev{flex:1;background:none;border:2px solid var(--line)}#next{flex:2;background:var(--btn);color:#fff}button:disabled{opacity:.4}
+</style>
+<header class="top"><div class="in"><h1>Queen bed frame build</h1><div id="bar"></div></div></header>
+<div id="stage"><div class="tools"><button id="zoom">Close-up</button><button id="replay">Replay</button></div></div>
+<main id="text" aria-live="polite"><h2 id="h"></h2><div id="use"></div><ul id="li"></ul><p id="stop"></p></main>
+<nav><div class="in"><button id="prev">Back</button><button id="next">Next</button></div></nav>
+<style>
+.hw{background:var(--sky)}.hw .in{padding-block:32px;max-width:680px}.hw h2{font-size:32px;line-height:1.05}
+.hw p{margin-top:10px}.row{display:grid;grid-template-columns:44px 92px minmax(0,1fr);gap:12px;align-items:center;padding:14px 0;border-bottom:1px solid color-mix(in srgb,var(--ink) 25%,transparent)}
+.row b{font-size:36px;line-height:1}.row svg{width:92px;display:block}.row strong{display:block;font-weight:600}
+</style>
+<section class="hw"><div class="in"><h2>Which bolt goes where</h2>
+<p>I matched these by counting bolts against joints in your photo. It is a best guess, not the maker's manual.</p>
+<div id="rows"></div>
+<p><strong>Always check by hand:</strong> every bolt should spin in with your fingers for at least three full turns. If it won't start, sticks out too far, or doesn't reach, it's the wrong bolt or the holes aren't lined up. Never force it with the wrench.</p></div></section>
+<script src="https://cdn.jsdelivr.net/npm/three@0.147.0/build/three.min.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/three@0.147.0/examples/js/controls/OrbitControls.js"></script>
+<script>{
+const $=i=>document.getElementById(i);
+// view: whole = camera direction; near = [target, camera offset]; hot = part groups to colour
+const steps=[
+{h:'Turn the middle rail',use:['No bolts yet'],hot:['center'],
+ li:['In your photo the middle rail lies across the bed. Turn it so it runs the long way, between the two long side rails.','Why: all three of those rails have slots for the slats, and the slots must line up side to side.','Put the two plain rails (no slots) at the head and foot.'],
+ near:[[0,2,0],[30,45,60]],tags:[['Middle rail','center',[24,2,0]],['Side rail','sideA',[-22,2,0]],['End rail','endB',[0,2,14]]]},
+{h:'Put legs on both side rails',use:['4 of bolt L','2 of bolt J'],hot:['sideA','sideB'],
+ li:['Slots face up. Legs point down.','Corner legs go at the two ends with bolt L. The middle leg goes in the center with bolt J.','Turn bolts by hand only. Leave them loose.','Lean each side on the wall, or have someone hold it. It will tip over by itself.'],
+ near:[[37,9,34],[26,14,44]],tags:[['L','sideA',[39,0,3]],['J','sideA',[0,0,3]],['L','sideA',[-39,0,3]]]},
+{h:'Put a leg on each end rail',use:['2 of bolt J'],hot:['endA','endB'],
+ li:['These are the two plain rails with a short piece at the middle, the Y shapes in your photo.','Bolt that short piece on so it points straight down. Finger-tight.','Check it against a corner leg. If it is clearly longer, it is a brace, not a leg. Stop and send me a photo.'],
+ near:[[48,8,0],[44,14,26]],tags:[['J','endB',[3,0,0]],['J','endA',[-3,0,0]]]},
+{h:'Join the four corners',use:['4 of bolt L'],hot:['endA','endB'],
+ li:['Stand the sides up and bring the end rails in to make a box.','One bolt L through each end rail into each corner leg.','Do all four corners loosely before you tighten any. That slack is what lets the last corner line up.'],
+ near:[[40,9,30],[40,16,34]],tags:[['L','endB',[3,0,29]],['L','endB',[3,0,-29]],['L','endA',[-3,0,29]]]},
+{h:'Drop in the middle rail',use:['1 of bolt J','4 of bolt S','4 of nut O'],hot:['center'],
+ li:['Bolt its leg on first with bolt J, pointing down.','Lower the rail in from above, slots up, running head to foot.','At each end: two S bolts, with a nut O on the other side.'],
+ near:[[37,11,0],[-34,24,30]],tags:[['S + O','center',[38,3,0]],['S + O','center',[-38,3,0]],['J','center',[0,0,3]]]},
+{h:'Square it, then tighten everything',use:['Hex key','Small wrench for nuts'],hot:['bolts'],
+ li:['Measure corner to corner both ways. The two numbers should match.','If they don’t, push on the longer corner until they do.','Now tighten every bolt. Go around once snug, then once more firm.','All the legs should touch the floor. If one floats, loosen its bolt, press the rail down, and tighten again.'],
+ near:[[40,9,30],[40,16,34]],tags:[['Same length both ways','world',[0,16,0]]]},
+{h:'Lay the slats in the slots',use:['All the slats'],hot:['slats'],
+ li:['Slats run side to side, over the middle rail.','One per slot. Do the two ends first, then fill in the middle.','Yours look full width in the photo. If they only reach the middle rail, use two per row.','Push down on each one until it sits flat or clicks.'],
+ near:[[22,13,20],[34,30,34]],tags:[['One slat per slot','world',[-20,16,0]]]},
+{h:'Test it before the mattress',use:['Nothing left over'],hot:[],
+ li:['Push the frame side to side at each corner. A wobble means a loose bolt.','Press hard on the middle of the bed with your hands. No creak, no sag.','If bolts are left over, find the empty holes before anyone lies down.','Mattress on. Tighten every bolt again in about a week.'],
+ stop:'',near:[[40,9,30],[40,16,34]],tags:[['Mattress goes here','world',[0,25,0]]]}];
+// pose after each step; index 0 is how the parts lie in the photo
+const base={sy:1,sz:34,sf:1,ex:27,ey:1,ef:1,cr:1,cy:2.6,cf:1,b1:0,b2:0,b3:0,b4:0,tw:0,sl:0,m:0};
+const P=[base];for(const d of [{cr:0,cy:1,ex:46},{sy:12.5,sf:0,b1:1},{ey:12.5,ef:0,b2:1},{sz:30,ex:40,b3:1},{cy:12.5,cf:0,b4:1},{tw:1},{sl:1},{m:1}])P.push({...P[P.length-1],...d});
+let cur=0;try{cur=Math.min(7,Math.max(0,+localStorage.getItem('bed-step')||0))}catch(e){}
+$('bar').innerHTML=steps.map((s,i)=>`<button aria-label="Step ${i+1}: ${s.h}">${i+1}<i></i></button>`).join('');
+const bolt=(l,nut)=>`<svg viewBox="0 0 92 34" aria-hidden="true"><g fill="var(--ink)">${nut?'<path d="M32 4h28l13 13-13 13H32L19 17z"/><circle cx="46" cy="17" r="8" fill="var(--sky)"/>':`<path d="M4 5q12 0 12 12T4 29z"/><rect x="16" y="11" width="${l}" height="12"/>`}</g>${nut?'':`<path d="${Array.from({length:Math.floor(l/6)-1},(_,k)=>`M${22+k*6} 11l-3 12`).join('')}" stroke="var(--sky)" stroke-width="1.5"/>`}</svg>`;
+$('rows').innerHTML=[['L','Longest bolt, 8 of them','Corners. Two at each corner, one from each side.',70],['J','Shorter bolt, 5 of them','The five middle legs: one per rail.',56],['S','Bolt, 4 of them','Ends of the middle rail, two per end. The length is hidden by a crease in your photo.',44],['O','Nut, 4 of them','Goes on the S bolts.',0]].map(r=>`<div class="row"><b>${r[0]}</b>${bolt(r[3],!r[3])}<div><strong>${r[1]}</strong>${r[2]}</div></div>`).join('');
+
+let api=null;
+function show(i,jump){cur=i;const s=steps[i];try{localStorage.setItem('bed-step',i)}catch(e){}
+ $('h').textContent=s.h;$('use').innerHTML=s.use.map(u=>`<span>${u}</span>`).join('');$('li').innerHTML=s.li.map(t=>`<li>${t}</li>`).join('');
+ $('stop').textContent=i==7?'Don’t sit on it until every bolt is tight.':'';
+ [...$('bar').children].forEach((b,k)=>{b.className=k==i?'on':k<i?'done':'';b.toggleAttribute('aria-current',k==i)});
+ $('prev').disabled=!i;$('next').textContent=i==7?'Start over':'Next step';$('zoom').textContent='Close-up';
+ if(api)api.go(i,jump)}
+const nav=i=>{show(i);scrollTo({top:0,behavior:'smooth'})};
+$('prev').onclick=()=>nav(cur-1);$('next').onclick=()=>nav(cur==7?0:cur+1);
+[...$('bar').children].forEach((b,i)=>b.onclick=()=>nav(i));
+addEventListener('keydown',e=>{if(e.key=='ArrowRight'&&cur<7)nav(cur+1);if(e.key=='ArrowLeft'&&cur)nav(cur-1)});
+
+try{api=scene()}catch(e){console.error(e);const p=document.createElement('p');p.style.padding='24px 16px';p.textContent='The 3D view could not start in this browser. The written steps below still work.';$('stage').prepend(p);$('stage').style.cssText='min-height:0;height:auto';document.querySelector('.tools').hidden=true}
+show(cur);
+
+function scene(){
+ const T=THREE,st=$('stage'),still=matchMedia('(prefers-reduced-motion:reduce)').matches;
+ const R=new T.WebGLRenderer({antialias:true,alpha:true});R.setPixelRatio(Math.min(2,devicePixelRatio));st.prepend(R.domElement);
+ const S=new T.Scene(),cam=new T.PerspectiveCamera(32,1,1,900),O=new T.OrbitControls(cam,R.domElement);
+ O.enableZoom=O.enablePan=false;O.maxPolarAngle=1.45;R.domElement.style.touchAction='pan-y';
+ S.add(new T.HemisphereLight(0xffffff,0x8899aa,.85));const sun=new T.DirectionalLight(0xffffff,.75);sun.position.set(40,90,60);S.add(sun);
+ const mats={},mat=n=>mats[n]||(mats[n]=new T.MeshStandardMaterial({roughness:.6}));
+ const box=(g,n,w,h,d,x,y,z)=>{const m=new T.Mesh(new T.BoxGeometry(w,h,d),mat(n));m.position.set(x,y,z);g.add(m);
+  const e=new T.LineSegments(new T.EdgesGeometry(m.geometry),edge);m.add(e);return m};
+ const edge=new T.LineBasicMaterial({transparent:true,opacity:.35});
+ const G={world:new T.Group()};S.add(G.world);const grp=n=>{const g=G[n]=new T.Group();S.add(g);return g};
+ const legs=[],bolts=[];
+ // a leg hangs from a pivot so it can swing from flat to upright
+ const leg=(g,n,k,axis,sign,x,z)=>{const p=new T.Group();p.position.set(x,0,z);g.add(p);box(p,n,1.8,11.6,1.8,0,-6.3,0);legs.push({p,k,axis,sign})};
+ const slotX=Array.from({length:10},(_,i)=>-36+i*8);
+ const slots=(g,n)=>slotX.forEach(x=>{for(const s of[-1,1])box(g,n,.5,1,1.8,x+s*1.9,1.5,0)});
+ const addBolt=(g,k,pos,dir,len=3.4)=>{const b=new T.Group(),h=new T.Mesh(new T.CylinderGeometry(1.15,1.15,.8,6),mat('bolts')),s=new T.Mesh(new T.CylinderGeometry(.5,.5,len,12),mat('bolts'));h.position.y=.4;s.position.y=-len/2;b.add(h,s);
+  const d=new T.Vector3(...dir);b.quaternion.setFromUnitVectors(new T.Vector3(0,1,0),d);g.add(b);bolts.push({b,k,d,pos:new T.Vector3(...pos)})};
+ for(const[n,s]of[['sideA',1],['sideB',-1]]){const g=grp(n);box(g,n,80,2,1.8,0,0,0);slots(g,n);for(const x of[-39,0,39]){leg(g,n,'sf','x',s,x,0);addBolt(g,'b1',[x,0,s*.9],[0,0,s])}}
+ for(const[n,s]of[['endA',-1],['endB',1]]){const g=grp(n);box(g,n,1.8,2,58,0,0,0);leg(g,n,'ef','z',-s,0,0);addBolt(g,'b2',[s*.9,0,0],[s,0,0]);for(const z of[-29,29])addBolt(g,'b3',[s*.9,0,z],[s,0,0])}
+ {const g=grp('center');box(g,'center',78,2,1.8,0,0,0);slots(g,'center');leg(g,'center','cf','x',1,0,0);addBolt(g,'b4',[0,0,.9],[0,0,1]);
+  for(const s of[-1,1]){box(g,'center',4,.5,4.6,s*37,1.2,0);for(const z of[-1.6,1.6])addBolt(g,'b4',[s*37,1.5,z],[0,1,0])}}
+ const sl=slotX.map(x=>{const m=box(S,'slats',2.9,.7,60,x,0,0);return m});
+ const order=[0,9,1,8,2,7,3,6,4,5];
+ const mt=new T.Mesh(new T.BoxGeometry(79,8,59),new T.MeshStandardMaterial({color:0xffffff,transparent:true,opacity:.72,roughness:1}));S.add(mt);
+ const dm=new T.MeshBasicMaterial({color:0xffffff}),diag=[1,-1].map(s=>{const m=new T.Mesh(new T.BoxGeometry(98,.5,.5),dm);m.position.y=15;m.rotation.y=s*Math.atan2(58,80);S.add(m);return m});
+ let a=P[0],b=P[1],t=1,from=null,to=null,ct=1,near=false,last=0,run=false,i=0,tags=[];
+ const ease=x=>x<0?0:x>1?1:x*x*(3-2*x),win=(k)=>/^b/.test(k)?[.55,1]:/^(sl|m|tw)$/.test(k)?[0,1]:/z$|ex/.test(k)?[0,.5]:[.05,.55];
+ function pose(){const v={};for(const k in base){const[w0,w1]=win(k);v[k]=a[k]+(b[k]-a[k])*(k=='sl'?t:ease((t-w0)/(w1-w0)))}
+  G.sideA.position.set(0,v.sy,v.sz);G.sideB.position.set(0,v.sy,-v.sz);
+  G.endA.position.set(-v.ex,v.ey,0);G.endB.position.set(v.ex,v.ey,0);
+  G.center.rotation.y=v.cr*Math.PI/2;let lift=i==4&&t<.55?Math.sin(Math.PI*Math.min(1,t/.55))*16:i==0&&v.cr>0&&v.cr<1?Math.sin(Math.PI*v.cr)*5:0;G.center.position.y=v.cy+lift;
+  for(const l of legs)l.p.rotation[l.axis]=l.sign*v[l.k]*Math.PI/2;
+  for(const o of bolts){const q=v[o.k];o.b.visible=q>.001||(b[o.k]>0&&t>.3);o.b.position.copy(o.pos).addScaledVector(o.d,(1-q)*9);o.b.children[0].rotation.y=q*14+(i==5?t*12:0)}
+  sl.forEach((m,x)=>{const q=v.sl>=1?1:ease(v.sl*2.2-order[x]*.12);m.visible=q>0;m.position.y=14.4+(1-q)*26});
+  mt.visible=v.m>0;mt.position.y=18.9+(1-v.m)*26;diag.forEach(d=>d.visible=i==5)}
+ function colors(){const cs=getComputedStyle(st),dark=matchMedia('(prefers-color-scheme:dark)').matches&&document.documentElement.dataset.theme!='light'||document.documentElement.dataset.theme=='dark';
+  const cold=dark?0x7f929f:0x2c353d,hot=0xff5a1f;edge.color.set(dark?0x0b1a24:0xffffff);
+  for(const n in mats)mats[n].color.set(steps[i].hot.includes(n)?hot:n=='bolts'?0xffffff:cold)}
+ const W=()=>st.clientWidth,H=()=>st.clientHeight;
+ function whole(){const f=Math.tan(cam.fov*Math.PI/360),asp=W()/H(),d=Math.max(62/(f*asp),50/f)*1.02;return{c:new T.Vector3(.5,.72,.78).normalize().multiplyScalar(d),t:new T.Vector3(0,-3,0)}}
+ function closeUp(){const n=steps[i].near,t=new T.Vector3(...n[0]);return{t,c:t.clone().add(new T.Vector3(...n[1]).multiplyScalar(Math.max(1,1.15/(W()/H()))))}}
+ function fly(){const g=near?closeUp():whole();from={c:cam.position.clone(),t:O.target.clone()};to=g;ct=0;wake()}
+ function draw(){pose();O.update();R.render(S,cam);cam.updateMatrixWorld();const used=[];
+  for(const o of tags){const p=G[o.g].localToWorld(new T.Vector3(...o.p)).project(cam);let x=(p.x+1)/2*W(),y=(1-p.y)/2*H()-20;const w=o.e.offsetWidth;
+   const vis=p.z<1&&x>-10&&x<W()+10&&y>-20&&y<H()+10&&(t>.5||i==0);o.e.style.visibility=vis?'visible':'hidden';if(!vis)continue;
+   x=Math.max(6+w/2,Math.min(W()-6-w/2,x));y=Math.max(18,Math.min(H()-76,y));for(const u of used)if(Math.abs(u.x-x)<(u.w+w)/2+4&&Math.abs(u.y-y)<30)y=u.y-32;used.push({x,y,w});
+   o.e.style.transform=`translate(${x-w/2}px,${y-14}px)`}}
+ function frame(now){const dt=Math.min(.05,(now-last)/1000);last=now;t=Math.min(1,t+dt/(i==6?4:3));ct=Math.min(1,ct+dt/.8);
+  if(to){const q=ease(ct);cam.position.lerpVectors(from.c,to.c,q);O.target.lerpVectors(from.t,to.t,q);if(ct>=1)to=null}
+  draw();if(t<1||to)requestAnimationFrame(frame);else run=false}
+ function wake(){if(!run){run=true;last=performance.now();requestAnimationFrame(frame)}}
+ function size(){R.setSize(W(),H());cam.aspect=W()/H();cam.updateProjectionMatrix();if(!near&&!to){const g=whole();cam.position.copy(g.c);O.target.copy(g.t)}draw()}
+ const play=()=>{t=still?1:0;wake()};
+ O.addEventListener('start',()=>{to=null});O.addEventListener('change',()=>{if(!run)requestAnimationFrame(()=>{if(!run)draw()})});
+ $('replay').onclick=play;$('zoom').onclick=()=>{near=!near;$('zoom').textContent=near?'Whole bed':'Close-up';fly()};
+ const go=k=>{i=k;a=P[k];b=P[k+1];near=false;tags.forEach(o=>o.e.remove());tags=steps[k].tags.map(([x,g,p])=>{const e=document.createElement('div');e.className='tag';e.textContent=x;st.append(e);return{e,g,p}});colors();fly();play()};
+ new ResizeObserver(size).observe(st);
+ matchMedia('(prefers-color-scheme:dark)').addEventListener('change',()=>{colors();draw()});new MutationObserver(()=>{colors();draw()}).observe(document.documentElement,{attributeFilter:['data-theme']});
+ size();return{go,at(k,q,n){go(k);t=q;ct=1;near=!!n;const g=n?closeUp():whole();cam.position.copy(g.c);O.target.copy(g.t);to=null;run=true;draw()}}}
+window.bed=api;
+}</script></body></html>
